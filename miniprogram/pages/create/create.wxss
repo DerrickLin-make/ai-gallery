@@ -1,0 +1,145 @@
+/* pages/create/create.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f3f3f3;
+}
+
+.header {
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-bottom: 24rpx;
+  padding-left: 12rpx;
+  padding-right: 12rpx;
+}
+
+.back-btn {
+  padding: 10rpx;
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  font-weight: 500;
+  font-size: 34rpx;
+}
+
+.main-content {
+  flex: 1;
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+.section {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.02);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.label {
+  font-weight: 500;
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.mb-3 {
+  margin-bottom: 24rpx;
+  display: block;
+}
+
+.textarea-wrap {
+  background-color: #f6f6f6;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.textarea-wrap t-textarea {
+  --td-textarea-bg-color: transparent;
+  --td-textarea-border-color: transparent;
+}
+
+.tags-scroll {
+  width: 100%;
+  margin-top: 32rpx;
+  white-space: nowrap;
+}
+
+.tags-container {
+  display: flex;
+  padding-bottom: 8rpx;
+}
+
+.input-wrap {
+  background-color: #f6f6f6;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.input-wrap t-input {
+  --td-input-bg-color: transparent;
+  --td-input-border-color: transparent;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background-color: #eef2fe;
+  color: #0052d9;
+  font-size: 24rpx;
+  border-radius: 16rpx;
+  margin-top: 16rpx;
+}
+
+.result-section {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-top: 64rpx;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.02);
+  border: 1rpx solid #eeeeee;
+  position: relative;
+}
+
+.success-badge {
+  position: absolute;
+  top: -20rpx;
+  left: 32rpx;
+  background-color: #e3f9e9;
+  color: #2ba471;
+  font-size: 20rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-weight: 500;
+  border: 1px solid #b5e4ca;
+}
+
+.image-wrapper {
+  background-color: #f6f6f6;
+  border-radius: 16rpx;
+  margin-top: 16rpx;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-buttons {
+  margin-top: 32rpx;
+  display: flex;
+}

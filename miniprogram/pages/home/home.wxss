@@ -1,0 +1,122 @@
+/* pages/home/home.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+  background-color: #f3f3f3;
+}
+
+.header {
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-bottom: 24rpx;
+}
+
+.title {
+  font-weight: 500;
+  font-size: 34rpx;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  overflow-y: hidden; /* handled by scroll-view */
+}
+
+/* Waterfall Layout */
+.waterfall {
+  display: flex;
+  padding: 24rpx;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.waterfall-column {
+  width: 48%; /* leaves 4% gap */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image Card */
+.image-card {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img {
+  width: 100%;
+  display: block;
+}
+
+.card-info {
+  padding: 20rpx;
+}
+
+.card-desc {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #333333;
+  line-height: 1.4;
+  /* line clamp 2 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.card-user {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+}
+
+.avatar {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.username {
+  font-size: 22rpx;
+  color: #666666;
+  margin-left: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.loading-state,
+.no-more {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30rpx 0 60rpx 0;
+}
+
+.no-more {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* Custom FAB overrides */
+.custom-fab {
+  position: absolute;
+  right: 40rpx;
+  bottom: 200rpx; /* above the tab bar */
+  z-index: 30;
+  --td-fab-bg-color: #0052d9;
+  --td-fab-color: #ffffff;
+}

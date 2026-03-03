@@ -1,0 +1,111 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <view class="profile-header" style="padding-top: {{statusBarHeight + 20}}px;">
+    <view class="user-info" wx:if="{{isLogin}}">
+      <view class="avatar-wrap">
+        <t-avatar image="{{userInfo.avatar}}" size="large" />
+      </view>
+      <view class="details">
+        <view class="username">{{userInfo.nickname}}</view>
+      </view>
+      <view class="settings">
+        <t-button
+          size="small"
+          variant="outline"
+          theme="primary"
+          bindtap="onOpenEditProfile"
+        >
+          编辑资料
+        </t-button>
+      </view>
+    </view>
+    <view class="login-prompt" wx:else>
+      <t-button theme="primary" bindtap="login" loading="{{isLoggingIn}}">微信一键登录</t-button>
+    </view>
+
+    <view class="stats" wx:if="{{isLogin}}">
+      <view class="stat-item">
+        <view class="stat-num">{{userInfo.posts}}</view>
+        <view class="stat-label">作品</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num">{{userInfo.likes}}</view>
+        <view class="stat-label">获赞</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num">{{userInfo.collections}}</view>
+        <view class="stat-label">收藏</view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="main-content" scroll-y>
+    <view class="gallery-header">
+      <text class="gallery-title">个人画廊</text>
+      <text class="gallery-desc">公开展示</text>
+    </view>
+
+    <view class="grid-gallery">
+      <block wx:for="{{gallery}}" wx:key="*this">
+        <view class="grid-item">
+          <t-image src="{{item}}" mode="aspectFill" width="100%" height="100%" />
+        </view>
+      </block>
+    </view>
+
+    <view class="no-more">
+      - 到底了 -
+    </view>
+  </scroll-view>
+
+  <!-- 注册信息完善弹窗 -->
+  <t-dialog
+    visible="{{showRegisterModal}}"
+    title="完善个人资料"
+    confirm-btn="{{registerConfirmBtn}}"
+    cancel-btn="取消"
+    bind:confirm="onRegisterConfirm"
+    bind:cancel="onRegisterCancel"
+    close-on-overlay-click="{{false}}"
+  >
+    <view slot="content" class="register-form">
+      <!-- 选择头像 -->
+      <view class="form-item avatar-row">
+        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <t-avatar image="{{registerTempAvatar}}" size="large" />
+          <view class="avatar-hint">点击选择头像</view>
+        </button>
+      </view>
+      <!-- 输入昵称 -->
+      <view class="form-item">
+        <input type="nickname" class="nickname-input" placeholder="请输入你的昵称" bindchange="onNicknameChange" bindinput="onNicknameInput" value="{{registerTempNickname}}" />
+      </view>
+    </view>
+  </t-dialog>
+
+  <!-- 编辑资料弹窗 -->
+  <t-dialog
+    visible="{{showEditModal}}"
+    title="编辑资料"
+    confirm-btn="{{editConfirmBtn}}"
+    cancel-btn="取消"
+    bind:confirm="onEditProfileConfirm"
+    bind:cancel="onEditProfileCancel"
+    close-on-overlay-click="{{false}}"
+  >
+    <view slot="content" class="register-form">
+      <view class="form-item avatar-row">
+        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseEditAvatar">
+          <t-avatar image="{{editTempAvatar}}" size="large" />
+          <view class="avatar-hint">点击选择新头像</view>
+        </button>
+      </view>
+      <view class="form-item">
+        <input type="nickname" class="nickname-input" placeholder="请输入新昵称" bindinput="onEditNicknameInput" bindchange="onEditNicknameChange" value="{{editTempNickname}}" />
+      </view>
+    </view>
+  </t-dialog>
+  
+  <t-toast id="t-toast" />
+</view>
+

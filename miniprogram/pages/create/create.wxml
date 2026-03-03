@@ -1,0 +1,57 @@
+<!--pages/create/create.wxml-->
+<view class="container">
+  <view class="header" style="padding-top: {{statusBarHeight}}px;">
+    <view class="back-btn" bindtap="goBack">
+      <t-icon name="chevron-left" size="48rpx" />
+    </view>
+    <view class="title">创建 AI 图片</view>
+    <view style="width: 48rpx;"></view> <!-- spacer for centering -->
+  </view>
+
+  <scroll-view class="main-content" scroll-y>
+    <view class="section">
+      <view class="section-header">
+        <text class="label">提示词 (画面描述)</text>
+        <t-tag variant="light-outline" theme="primary" shape="round" bind:click="onInspire">灵感</t-tag>
+      </view>
+      <view class="textarea-wrap">
+        <t-textarea value="{{prompt}}" bind:change="onPromptChange" placeholder="试试描述：主角 + 在哪里 + 做什么 + 像什么风格？\n例如：一只戴着墨镜的猫咪在赛博朋克城市的街道上弹吉他" disableDefaultPadding bordered maxlength="200" autosize="{{textareaAutosize}}"/>
+      </view>
+      <scroll-view scroll-x class="tags-scroll">
+        <view class="tags-container">
+          <t-tag wx:for="{{shortcutTags}}" wx:key="*this" variant="outline" shape="round" style="margin-right: 16rpx;" bindtap="addTag" data-tag="{{item}}">{{item}}</t-tag>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="section">
+      <text class="label mb-3">不想要的元素 (可选)</text>
+      <view class="input-wrap">
+        <t-input value="{{negativePrompt}}" bind:change="onNegativeChange" placeholder="例如：不要模糊、不要乱码、不要文字" borderless="{{false}}" />
+      </view>
+    </view>
+
+    <t-button theme="primary" size="large" block loading="{{isGenerating}}" bindtap="generateImage" style="margin-top: 20rpx;">
+      {{ isGenerating ? '正在生成...' : '生成图片' }}
+    </t-button>
+
+    <view class="notice" wx:if="{{!generatedImage}}">
+      <t-icon name="info-circle" size="32rpx" color="#0052D9" style="margin-right: 8rpx;"/>
+      <text>生成一次图大约需要 10-15 秒的时间</text>
+    </view>
+
+    <view class="result-section" wx:if="{{generatedImage}}">
+      <view class="success-badge">生成成功</view>
+      <view class="image-wrapper">
+        <t-image src="{{generatedImage}}" mode="widthFix" width="100%" />
+      </view>
+      <view class="action-buttons">
+        <t-button variant="outline" block bindtap="generateImage" style="flex: 1; margin-right: 24rpx;">重新生成</t-button>
+        <t-button theme="primary" block loading="{{isPublishing}}" bindtap="publishImage" style="flex: 1;">发布在首页</t-button>
+      </view>
+    </view>
+
+    <view style="height: 100rpx;"></view>
+  </scroll-view>
+  <t-toast id="t-toast" />
+</view>

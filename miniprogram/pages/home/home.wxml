@@ -1,0 +1,52 @@
+<!--pages/home/home.wxml-->
+<view class="container">
+  <!-- Custom Header -->
+  <view class="header" style="padding-top: {{statusBarHeight}}px;">
+    <view class="title">AI 画廊</view>
+  </view>
+
+  <!-- Content: List of images -->
+  <scroll-view class="main-content" scroll-y bindscrolltolower="onLoadMore">
+    <view class="waterfall">
+      <view class="waterfall-column">
+        <block wx:for="{{leftList}}" wx:key="id">
+          <view class="image-card">
+            <t-image src="{{item.imageSrc}}" mode="widthFix" width="100%" class="card-img" />
+            <view class="card-info">
+              <view class="card-desc">{{item.desc}}</view>
+              <view class="card-user">
+                <image src="{{item.avatar}}" class="avatar"></image>
+                <text class="username">{{item.username}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+      <view class="waterfall-column">
+        <block wx:for="{{rightList}}" wx:key="id">
+          <view class="image-card">
+            <t-image src="{{item.imageSrc}}" mode="widthFix" width="100%" class="card-img" />
+            <view class="card-info">
+              <view class="card-desc">{{item.desc}}</view>
+              <view class="card-user">
+                <image src="{{item.avatar}}" class="avatar"></image>
+                <text class="username">{{item.username}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+    
+    <!-- Loading State -->
+    <view class="loading-state" wx:if="{{isLoading}}">
+      <t-loading theme="circular" size="40rpx" text="正在加载更多..." />
+    </view>
+    <view class="no-more" wx:if="{{noMore}}">
+      <text>- 到底了 -</text>
+    </view>
+  </scroll-view>
+
+  <!-- Floating Action Button -->
+  <t-fab icon="add" bind:click="onFabClick" class="custom-fab"></t-fab>
+</view>

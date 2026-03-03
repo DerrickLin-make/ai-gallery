@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的 - AI画廊</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { primary: '#0052D9', background: '#F3F3F3' } } } }
+    </script>
+    <style>body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background-color: #F3F3F3; } ::-webkit-scrollbar { display: none; }</style>
+</head>
+<body class="h-screen flex flex-col text-gray-900 pb-16 relative">
+    <!-- Header/Profile Info -->
+    <div class="bg-white pt-[60px] pb-6 px-6 shadow-sm mb-3">
+        
+        <!-- Logged In State (Enabled for prototype) -->
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <img src="https://i.pravatar.cc/150?img=32" alt="Avatar" class="w-[60px] h-[60px] rounded-full border border-gray-100">
+                <div>
+                    <h2 class="text-[18px] font-semibold text-gray-900 leading-tight">阳光画师</h2>
+                    <p class="text-[12px] text-gray-500 mt-1">微信号: ai_artist_123</p>
+                </div>
+            </div>
+            <!-- Optional settings icon -->
+            <button class="text-gray-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37zM15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex mt-6 px-2 text-center text-[13px] text-gray-600">
+            <div class="flex-1">
+                <div class="text-[18px] font-bold text-gray-900">12</div>
+                <div>作品</div>
+            </div>
+            <div class="flex-1">
+                <div class="text-[18px] font-bold text-gray-900">128</div>
+                <div>获赞</div>
+            </div>
+            <div class="flex-1">
+                <div class="text-[18px] font-bold text-gray-900">4</div>
+                <div>收藏</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Personal Gallery -->
+    <main class="flex-1 bg-[#F3F3F3] overflow-y-auto px-3">
+        <div class="flex items-center justify-between mb-3 px-1 mt-2">
+            <h3 class="font-medium text-[15px] text-gray-900">个人画廊</h3>
+            <span class="text-xs text-gray-400">公开展示</span>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-[3px]">
+            <!-- Gallery Item -->
+            <div class="aspect-square bg-white relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e" class="w-full h-full object-cover">
+            </div>
+            <div class="aspect-square bg-white relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1574169208507-84376144848b" class="w-full h-full object-cover">
+            </div>
+            <div class="aspect-square bg-white relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987" class="w-full h-full object-cover">
+            </div>
+            <div class="aspect-square bg-white relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131" class="w-full h-full object-cover">
+            </div>
+        </div>
+
+        <div class="py-8 text-center text-[12px] text-gray-400">
+            - 到底了 -
+        </div>
+    </main>
+
+    <!-- Bottom TabBar -->
+    <nav class="bg-white border-t border-gray-100 h-[83px] flex items-start justify-around fixed bottom-0 w-full z-40 pb-6 pt-2">
+        <a href="home.html" class="flex flex-col items-center text-gray-400 w-full">
+            <svg class="w-[28px] h-[28px] mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span class="text-[10px] font-medium mt-0.5">首页</span>
+        </a>
+        <a href="profile.html" class="flex flex-col items-center text-primary w-full">
+            <svg class="w-[28px] h-[28px] mb-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            <span class="text-[10px] font-medium mt-0.5">我的</span>
+        </a>
+    </nav>
+</body>
+</html>

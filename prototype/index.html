@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI画廊 - 原型预览</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #E5E7EB;
+            padding: 2rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .preview-container {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .device-wrapper {
+            display: flex;
+            flex-col;
+            align-items: center;
+        }
+        .device-mockup {
+            width: 393px;
+            height: 852px;
+            background-color: white;
+            border-radius: 44px; /* iPhone 15 Pro typical rounding */
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 12px solid #111827; /* Dark frame */
+            overflow: hidden;
+            position: relative;
+        }
+        /* Mock iPhone dynamic island */
+        .device-mockup::before {
+            content: '';
+            position: absolute;
+            top: 0px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 32px;
+            background-color: #111827;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            z-index: 50;
+        }
+        .device-mockup iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .device-title {
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #374151;
+        }
+        .device-desc {
+            text-align: center;
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="text-4xl font-bold text-gray-900 mb-2">AI画廊 - 小程序原型</h1>
+        <p class="text-gray-600">基于 TDesign 设计规范与 Tailwind CSS 实现的界面原型平铺展示</p>
+    </div>
+
+    <div class="preview-container">
+        <!-- 首页 -->
+        <div class="device-wrapper flex flex-col items-center">
+            <h2 class="device-title">首页 (Home)</h2>
+            <p class="device-desc">展示所有公开画作，支持滚动浏览</p>
+            <div class="device-mockup">
+                <iframe src="home.html"></iframe>
+            </div>
+        </div>
+
+        <!-- 创建图片 -->
+        <div class="device-wrapper flex flex-col items-center">
+            <h2 class="device-title">创建 (Create)</h2>
+            <p class="device-desc">输入提示词并生成AI画作，点击发布</p>
+            <div class="device-mockup">
+                <iframe src="create.html"></iframe>
+            </div>
+        </div>
+
+        <!-- 我的 -->
+        <div class="device-wrapper flex flex-col items-center">
+            <h2 class="device-title">我的 (Profile)</h2>
+            <p class="device-desc">展示个人信息与生成的画作记录</p>
+            <div class="device-mockup">
+                <iframe src="profile.html"></iframe>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

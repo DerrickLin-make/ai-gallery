@@ -1,0 +1,157 @@
+/* pages/profile/profile.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f3f3f3;
+}
+
+.profile-header {
+  background-color: #ffffff;
+  padding: 0 48rpx 48rpx 48rpx;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.02);
+  margin-bottom: 24rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-wrap {
+  margin-right: 32rpx;
+}
+
+.details {
+  flex: 1;
+}
+
+.username {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.wechat-id {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.settings {
+  display: flex;
+  align-items: center;
+  margin-left: 16rpx;
+}
+
+.login-prompt {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40rpx 0;
+}
+
+.stats {
+  display: flex;
+  margin-top: 48rpx;
+  text-align: center;
+}
+
+.stat-item {
+  flex: 1;
+}
+
+.stat-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333333;
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: #666666;
+  margin-top: 8rpx;
+}
+
+.main-content {
+  flex: 1;
+  background-color: #f3f3f3;
+}
+
+.gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 24rpx 24rpx 24rpx;
+}
+
+.gallery-title {
+  font-weight: 500;
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.gallery-desc {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.grid-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6rpx;
+}
+
+.grid-item {
+  aspect-ratio: 1;
+  background-color: #ffffff;
+}
+
+.no-more {
+  text-align: center;
+  font-size: 24rpx;
+  color: #999999;
+  padding: 64rpx 0;
+}
+
+/* User Registration Form */
+.register-form {
+  padding: 32rpx 0;
+}
+
+.form-item {
+  margin-bottom: 32rpx;
+}
+
+.avatar-row {
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  outline: none;
+}
+
+.avatar-btn::after {
+  display: none;
+}
+
+.avatar-hint {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 16rpx;
+}
+
+.nickname-input {
+  background-color: #f6f6f6;
+  padding: 24rpx 32rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  text-align: left;
+}

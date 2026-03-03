@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页 - AI画廊</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0052D9', // TDesign primary blue
+                        background: '#F3F3F3' // TDesign default background
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #F3F3F3; }
+        ::-webkit-scrollbar { display: none; } /* Hide scrollbar */
+    </style>
+</head>
+<body class="h-screen flex flex-col relative text-gray-900">
+    <!-- Header -->
+    <header class="bg-white px-4 pt-14 pb-3 shadow-sm sticky top-0 z-20 flex justify-center items-center">
+        <h1 class="font-medium text-[17px]">AI 画廊</h1>
+    </header>
+
+    <!-- Content: List of images -->
+    <main class="flex-1 overflow-y-auto p-3 pb-24 relative">
+        <!-- Masonry style fallback with columns -->
+        <div class="columns-2 gap-3 space-y-3">
+            <!-- Image Card 1 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-sm break-inside-avoid">
+                <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e" class="w-full aspect-[4/5] object-cover" alt="AI Image">
+                <div class="p-2.5">
+                    <p class="text-[13px] font-medium text-gray-800 leading-snug line-clamp-2">赛博朋克风格的未来城市，霓虹灯闪烁的车道</p>
+                    <div class="flex items-center mt-2.5">
+                        <img src="https://i.pravatar.cc/100?img=1" class="w-4 h-4 rounded-full flex-shrink-0" alt="avatar">
+                        <span class="text-[11px] text-gray-500 ml-1.5 truncate">科幻迷</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Image Card 3 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-sm break-inside-avoid">
+                <img src="https://images.unsplash.com/photo-1574169208507-84376144848b" class="w-full aspect-[3/4] object-cover" alt="AI Image">
+                <div class="p-2.5">
+                    <p class="text-[13px] font-medium text-gray-800 leading-snug line-clamp-2">雪山下的宁静湖泊，风景如画的自然奇观</p>
+                    <div class="flex items-center mt-2.5">
+                        <img src="https://i.pravatar.cc/100?img=3" class="w-4 h-4 rounded-full flex-shrink-0" alt="avatar">
+                        <span class="text-[11px] text-gray-500 ml-1.5 truncate">旅行家</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Card 4 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-sm break-inside-avoid">
+                <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987" class="w-full aspect-square object-cover" alt="AI Image">
+                <div class="p-2.5">
+                    <p class="text-[13px] font-medium text-gray-800 leading-snug line-clamp-2">可爱的卡通小猫</p>
+                    <div class="flex items-center mt-2.5">
+                        <img src="https://i.pravatar.cc/100?img=4" class="w-4 h-4 rounded-full flex-shrink-0" alt="avatar">
+                        <span class="text-[11px] text-gray-500 ml-1.5 truncate">画师喵喵</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Card 2 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-sm break-inside-avoid">
+                <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131" class="w-full aspect-square object-cover" alt="AI Image">
+                <div class="p-2.5">
+                    <p class="text-[13px] font-medium text-gray-800 leading-snug line-clamp-2">复古相机</p>
+                    <div class="flex items-center mt-2.5">
+                        <img src="https://i.pravatar.cc/100?img=2" class="w-4 h-4 rounded-full flex-shrink-0" alt="avatar">
+                        <span class="text-[11px] text-gray-500 ml-1.5 truncate">摄影一哥</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Loading State -->
+        <div class="flex flex-col items-center justify-center py-6 mt-2">
+            <svg class="animate-spin h-5 w-5 text-gray-400 mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span class="text-xs text-gray-400">正在加载更多...</span>
+        </div>
+    </main>
+
+    <!-- Floating Action Button -->
+    <a href="create.html" class="absolute right-5 bottom-[90px] w-14 h-14 bg-primary rounded-full shadow-lg flex items-center justify-center text-white text-3xl hover:bg-blue-700 transition-colors z-30">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+    </a>
+
+    <!-- Bottom TabBar -->
+    <nav class="bg-white border-t border-gray-100 h-[83px] flex items-start justify-around fixed bottom-0 w-full z-40 pb-6 pt-2">
+        <a href="home.html" class="flex flex-col items-center text-primary w-full">
+            <svg class="w-[28px] h-[28px] mb-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3l-10 9h3v9h14v-9h3L12 3z"/></svg>
+            <span class="text-[10px] font-medium mt-0.5">首页</span>
+        </a>
+        <a href="profile.html" class="flex flex-col items-center text-gray-400 w-full">
+            <svg class="w-[28px] h-[28px] mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <span class="text-[10px] font-medium mt-0.5">我的</span>
+        </a>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创建图片</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { primary: '#0052D9', background: '#F3F3F3' } } } }
+    </script>
+    <style>body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background-color: #F3F3F3; } ::-webkit-scrollbar { display: none; }</style>
+</head>
+<body class="h-screen flex flex-col text-gray-900">
+    <!-- Header -->
+    <header class="bg-white px-4 pt-14 pb-3 shadow-sm flex items-center sticky top-0 z-20">
+        <a href="home.html" class="text-gray-900 p-2 -ml-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <h1 class="font-medium text-[17px] mx-auto pr-6">创建 AI 图片</h1>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-4 space-y-4 pb-12">
+        <!-- Prompt Input Area -->
+        <div class="bg-white rounded-[12px] p-4 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+                <label class="font-medium text-[15px] text-gray-900">提示词 (画面描述)</label>
+                <button class="text-primary text-[13px] flex items-center bg-blue-50 px-2.5 py-1 rounded-full">
+                    <svg class="w-3.5 h-3.5 mr-1" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 103.636 5.05l-.707.707a1 1 0 001.414 1.414l.707-.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"/></svg>
+                    灵感
+                </button>
+            </div>
+            <textarea class="w-full bg-[#f6f6f6] rounded-lg p-3 text-[14px] focus:ring-1 focus:ring-primary focus:outline-none border border-transparent focus:border-primary resize-none min-h-[110px]" placeholder="试试描述：主角 + 在哪里 + 做什么 + 像什么风格？&#10;例如：一只戴着墨镜的猫咪在赛博朋克城市的街道上弹吉他"></textarea>
+            
+            <div class="flex gap-2.5 mt-4 overflow-x-auto pb-1 whitespace-nowrap">
+                <span class="px-3 py-1.5 bg-gray-100/80 rounded border border-gray-200 text-[12px] text-gray-700">写实</span>
+                <span class="px-3 py-1.5 bg-gray-100/80 rounded border border-gray-200 text-[12px] text-gray-700">动漫</span>
+                <span class="px-3 py-1.5 bg-gray-100/80 rounded border border-gray-200 text-[12px] text-gray-700">电影感</span>
+                <span class="px-3 py-1.5 bg-gray-100/80 rounded border border-gray-200 text-[12px] text-gray-700">梦幻</span>
+                <span class="px-3 py-1.5 bg-gray-100/80 rounded border border-gray-200 text-[12px] text-gray-700">机甲</span>
+            </div>
+        </div>
+
+        <!-- Negative Prompt -->
+        <div class="bg-white rounded-[12px] p-4 shadow-sm">
+            <label class="font-medium text-[15px] text-gray-900 block mb-3">不想要的元素 (可选)</label>
+            <input type="text" class="w-full bg-[#f6f6f6] rounded-lg px-3 py-3 text-[14px] focus:ring-1 focus:ring-primary focus:outline-none border border-transparent focus:border-primary" placeholder="例如：不要模糊、不要乱码、不要文字">
+        </div>
+
+        <!-- Generate Button -->
+        <button class="w-full bg-primary text-white rounded-lg py-[14px] font-medium text-[16px] active:scale-[0.98] transition-all">
+            生成图片
+        </button>
+
+        <!-- Notification Banner (For realism) -->
+        <div class="flex items-center gap-2 p-3 bg-blue-50 text-blue-800 text-[12px] rounded-lg mt-2">
+            <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+            生成一次图大约需要 10-15 秒的时间
+        </div>
+
+        <!-- Generated Result Section -->
+        <div class="bg-white rounded-[12px] p-4 shadow-sm mt-8 border border-gray-100 relative">
+            <div class="absolute -top-3 left-4 bg-green-100 text-green-700 text-[10px] px-2 py-0.5 rounded font-medium border border-green-200">生成成功</div>
+            
+            <div class="bg-gray-100 rounded-lg aspect-square mt-2 flex items-center justify-center relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1682687220063-4742bd7fd538" class="w-full h-full object-cover">
+            </div>
+            
+            <div class="mt-4 flex gap-3">
+                <button class="flex-1 bg-gray-100 text-gray-800 border border-gray-200 rounded-lg py-3 text-[15px] font-medium">重新生成</button>
+                <a href="home.html" class="flex-1 bg-primary text-white rounded-lg py-3 text-[15px] font-medium text-center shadow-sm">发布在首页</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
