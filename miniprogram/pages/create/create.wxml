@@ -5,7 +5,7 @@
       <t-icon name="chevron-left" size="48rpx" />
     </view>
     <view class="title">创建 AI 图片</view>
-    <view style="width: 48rpx;"></view> <!-- spacer for centering -->
+    <view style="width: 48rpx;"></view>
   </view>
 
   <scroll-view class="main-content" scroll-y>
@@ -15,7 +15,7 @@
         <t-tag variant="light-outline" theme="primary" shape="round" bind:click="onInspire">灵感</t-tag>
       </view>
       <view class="textarea-wrap">
-        <t-textarea value="{{prompt}}" bind:change="onPromptChange" placeholder="试试描述：主角 + 在哪里 + 做什么 + 像什么风格？\n例如：一只戴着墨镜的猫咪在赛博朋克城市的街道上弹吉他" disableDefaultPadding bordered maxlength="200" autosize="{{textareaAutosize}}"/>
+        <t-textarea value="{{prompt}}" bind:change="onPromptChange" placeholder="试试描述：主角 + 在哪里 + 做什么 + 像什么风格？\n例如：一只戴着墨镜的猫咪在赛博朋克城市的街道上弹吉他" disableDefaultPadding bordered maxlength="200" autosize="{{promptAutosize}}"/>
       </view>
       <scroll-view scroll-x class="tags-scroll">
         <view class="tags-container">
@@ -26,8 +26,8 @@
 
     <view class="section">
       <text class="label mb-3">不想要的元素 (可选)</text>
-      <view class="input-wrap">
-        <t-input value="{{negativePrompt}}" bind:change="onNegativeChange" placeholder="例如：不要模糊、不要乱码、不要文字" borderless="{{false}}" />
+      <view class="textarea-wrap">
+        <t-textarea value="{{negativePrompt}}" bind:change="onNegativeChange" placeholder="例如：不要模糊、不要乱码、不要文字" disableDefaultPadding bordered maxlength="200" autosize="{{negativeAutosize}}"/>
       </view>
     </view>
 
@@ -35,15 +35,24 @@
       {{ isGenerating ? '正在生成...' : '生成图片' }}
     </t-button>
 
-    <view class="notice" wx:if="{{!generatedImage}}">
+    <!-- 生成进度提示 -->
+    <view class="notice" wx:if="{{isGenerating}}">
+      <t-loading theme="circular" size="32rpx" style="margin-right: 12rpx;" />
+      <text wx:if="{{generateStatus === 'submitting'}}">正在提交生成任务...</text>
+      <text wx:elif="{{generateStatus === 'PENDING'}}">任务排队中，请稍候（已等待{{waitSeconds}}秒）...</text>
+      <text wx:elif="{{generateStatus === 'RUNNING'}}">图片生成中（已等待{{waitSeconds}}秒）...</text>
+      <text wx:else>处理中...</text>
+    </view>
+
+    <view class="notice" wx:elif="{{!generatedImage && !isGenerating}}">
       <t-icon name="info-circle" size="32rpx" color="#0052D9" style="margin-right: 8rpx;"/>
-      <text>生成一次图大约需要 10-15 秒的时间</text>
+      <text>生成一次图通常需要10-40秒，网络繁忙时会更久</text>
     </view>
 
     <view class="result-section" wx:if="{{generatedImage}}">
       <view class="success-badge">生成成功</view>
       <view class="image-wrapper">
-        <t-image src="{{generatedImage}}" mode="widthFix" width="100%" />
+        <image src="{{generatedImage}}" mode="widthFix" style="width: 100%;" show-menu-by-longpress />
       </view>
       <view class="action-buttons">
         <t-button variant="outline" block bindtap="generateImage" style="flex: 1; margin-right: 24rpx;">重新生成</t-button>

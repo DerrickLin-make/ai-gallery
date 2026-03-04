@@ -1,22 +1,29 @@
 <!--pages/home/home.wxml-->
 <view class="container">
-  <!-- Custom Header -->
   <view class="header" style="padding-top: {{statusBarHeight}}px;">
     <view class="title">AI 画廊</view>
   </view>
 
-  <!-- Content: List of images -->
   <scroll-view class="main-content" scroll-y bindscrolltolower="onLoadMore">
     <view class="waterfall">
       <view class="waterfall-column">
         <block wx:for="{{leftList}}" wx:key="id">
-          <view class="image-card">
+          <view class="image-card" bindtap="onCardTap" data-id="{{item.id}}">
             <t-image src="{{item.imageSrc}}" mode="widthFix" width="100%" class="card-img" />
             <view class="card-info">
               <view class="card-desc">{{item.desc}}</view>
               <view class="card-user">
-                <image src="{{item.avatar}}" class="avatar"></image>
-                <text class="username">{{item.username}}</text>
+                <view class="card-user-left">
+                  <image src="{{item.avatar}}" class="avatar"></image>
+                  <text class="username">{{item.username}}</text>
+                </view>
+                <view class="card-like-btn {{item.cardLiked ? 'liked' : ''}}" catchtap="onCardLikeTap" data-id="{{item.id}}">
+                  <image
+                    src="{{item.cardLiked ? '/assets/已关注.png' : '/assets/关注-置灰.png'}}"
+                    style="width: 28rpx; height: 28rpx;"
+                  />
+                  <text class="card-like-count">{{item.likeCount || 0}}</text>
+                </view>
               </view>
             </view>
           </view>
@@ -24,29 +31,80 @@
       </view>
       <view class="waterfall-column">
         <block wx:for="{{rightList}}" wx:key="id">
-          <view class="image-card">
+          <view class="image-card" bindtap="onCardTap" data-id="{{item.id}}">
             <t-image src="{{item.imageSrc}}" mode="widthFix" width="100%" class="card-img" />
             <view class="card-info">
               <view class="card-desc">{{item.desc}}</view>
               <view class="card-user">
-                <image src="{{item.avatar}}" class="avatar"></image>
-                <text class="username">{{item.username}}</text>
+                <view class="card-user-left">
+                  <image src="{{item.avatar}}" class="avatar"></image>
+                  <text class="username">{{item.username}}</text>
+                </view>
+                <view class="card-like-btn {{item.cardLiked ? 'liked' : ''}}" catchtap="onCardLikeTap" data-id="{{item.id}}">
+                  <image
+                    src="{{item.cardLiked ? '/assets/已关注.png' : '/assets/关注-置灰.png'}}"
+                    style="width: 28rpx; height: 28rpx;"
+                  />
+                  <text class="card-like-count">{{item.likeCount || 0}}</text>
+                </view>
               </view>
             </view>
           </view>
         </block>
       </view>
     </view>
-    
-    <!-- Loading State -->
+
+    <view class="empty-state" wx:if="{{isEmpty && !isLoading}}">
+      <text>暂无作品，去创建第一张吧</text>
+    </view>
+
     <view class="loading-state" wx:if="{{isLoading}}">
       <t-loading theme="circular" size="40rpx" text="正在加载更多..." />
     </view>
-    <view class="no-more" wx:if="{{noMore}}">
+
+    <view class="no-more" wx:if="{{noMore && !isEmpty}}">
       <text>- 到底了 -</text>
     </view>
   </scroll-view>
 
-  <!-- Floating Action Button -->
+  <t-popup
+    visible="{{showDetail}}"
+    bind:visible-change="onPopupVisibleChange"
+    placement="bottom"
+    style="--td-popup-border-radius: 32rpx 32rpx 0 0;"
+  >
+    <view class="detail-popup">
+      <view class="detail-header">
+        <text class="detail-title">作品详情</text>
+        <view class="detail-close" bindtap="onPopupClose">
+          <t-icon name="close" size="40rpx" color="#999" />
+        </view>
+      </view>
+      <scroll-view scroll-y class="detail-body">
+        <view class="detail-image-wrap">
+          <image src="{{detailItem.imageSrc}}" mode="widthFix" style="width: 100%;" show-menu-by-longpress />
+        </view>
+        <view class="detail-prompt-section">
+          <text class="detail-label">完整提示词</text>
+          <text class="detail-prompt" selectable>{{detailItem.desc}}</text>
+        </view>
+        <view class="detail-actions">
+          <view class="like-btn {{detailLiked ? 'liked' : ''}}" bindtap="onLikeTap">
+            <image class="action-icon" src="{{detailLiked ? '/assets/已关注.png' : '/assets/关注-置灰.png'}}" />
+            <text class="like-count">{{detailLikeCount || 0}}</text>
+          </view>
+          <view class="like-btn {{detailCollected ? 'liked' : ''}}" bindtap="onCollectTap" style="margin-left: 24rpx;">
+            <image class="action-icon" src="{{detailCollected ? '/assets/已收藏.png' : '/assets/收藏.png'}}" />
+            <text class="like-count">{{detailCollectCount || 0}}</text>
+          </view>
+        </view>
+        <view class="detail-user-row">
+          <image src="{{detailItem.avatar}}" class="detail-avatar" />
+          <text class="detail-username">{{detailItem.username}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </t-popup>
+
   <t-fab icon="add" bind:click="onFabClick" class="custom-fab"></t-fab>
 </view>

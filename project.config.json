@@ -53,5 +53,6 @@
     "ignore": [],
     "include": []
   },
-  "appid": "wx8dbb37ad50ead9e9"
+  "appid": "wx8dbb37ad50ead9e9",
+  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/"
 }

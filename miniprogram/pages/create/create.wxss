@@ -38,10 +38,10 @@
 
 .section {
   background-color: #ffffff;
-  border-radius: 24rpx;
-  padding: 32rpx;
-  margin-bottom: 32rpx;
-  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.02);
+  border-radius: 32rpx;
+  padding: 40rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
 }
 
 .section-header {
@@ -69,19 +69,22 @@
 }
 
 .textarea-wrap t-textarea {
-  --td-textarea-bg-color: transparent;
+  --td-textarea-background-color: #ffffff;
   --td-textarea-border-color: transparent;
+  --td-textarea-text-color: #333333;
+  padding: 16rpx 24rpx;
 }
 
 .tags-scroll {
   width: 100%;
-  margin-top: 32rpx;
+  margin-top: 20rpx;
+  padding: 0 24rpx 24rpx 24rpx;
+  box-sizing: border-box;
   white-space: nowrap;
 }
 
 .tags-container {
   display: flex;
-  padding-bottom: 8rpx;
 }
 
 .input-wrap {

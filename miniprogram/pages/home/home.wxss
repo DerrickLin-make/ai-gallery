@@ -27,10 +27,9 @@
 .main-content {
   flex: 1;
   width: 100%;
-  overflow-y: hidden; /* handled by scroll-view */
+  overflow-y: hidden;
 }
 
-/* Waterfall Layout */
 .waterfall {
   display: flex;
   padding: 24rpx;
@@ -39,12 +38,11 @@
 }
 
 .waterfall-column {
-  width: 48%; /* leaves 4% gap */
+  width: 48%;
   display: flex;
   flex-direction: column;
 }
 
-/* Image Card */
 .image-card {
   background-color: #ffffff;
   border-radius: 20rpx;
@@ -69,7 +67,6 @@
   font-weight: 500;
   color: #333333;
   line-height: 1.4;
-  /* line clamp 2 */
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -79,7 +76,16 @@
 .card-user {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   margin-top: 16rpx;
+  gap: 12rpx;
+}
+
+.card-user-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
 }
 
 .avatar {
@@ -90,6 +96,8 @@
 }
 
 .username {
+  flex: 1;
+  min-width: 0;
   font-size: 22rpx;
   color: #666666;
   margin-left: 12rpx;
@@ -98,6 +106,31 @@
   white-space: nowrap;
 }
 
+.card-like-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 6rpx 12rpx;
+  border-radius: 999rpx;
+  background-color: #f6f6f6;
+}
+
+.card-like-btn.liked {
+  background-color: #fce4ec;
+}
+
+.card-like-count {
+  margin-left: 6rpx;
+  font-size: 20rpx;
+  color: #999999;
+  line-height: 1;
+}
+
+.card-like-btn.liked .card-like-count {
+  color: #e53935;
+}
+
+.empty-state,
 .loading-state,
 .no-more {
   display: flex;
@@ -106,17 +139,143 @@
   padding: 30rpx 0 60rpx 0;
 }
 
+.empty-state {
+  font-size: 26rpx;
+  color: #888888;
+}
+
 .no-more {
   font-size: 24rpx;
   color: #999999;
 }
 
-/* Custom FAB overrides */
 .custom-fab {
   position: absolute;
   right: 40rpx;
-  bottom: 200rpx; /* above the tab bar */
+  bottom: 200rpx;
   z-index: 30;
   --td-fab-bg-color: #0052d9;
   --td-fab-color: #ffffff;
+}
+
+/* 作品详情弹窗 */
+.detail-popup {
+  background-color: #ffffff;
+  border-radius: 32rpx 32rpx 0 0;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 32rpx 16rpx 32rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.detail-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.detail-close {
+  padding: 8rpx;
+}
+
+.detail-body {
+  max-height: 70vh;
+  padding: 24rpx 32rpx 48rpx 32rpx;
+  box-sizing: border-box;
+}
+
+.detail-image-wrap {
+  border-radius: 16rpx;
+  overflow: hidden;
+  background-color: #f6f6f6;
+}
+
+.detail-prompt-section {
+  margin-top: 28rpx;
+}
+
+.detail-label {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 12rpx;
+}
+
+.detail-prompt {
+  display: block;
+  font-size: 28rpx;
+  color: #333333;
+  line-height: 1.6;
+  background-color: #f6f6f6;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  word-break: break-all;
+}
+
+.detail-user-row {
+  display: flex;
+  align-items: center;
+  margin-top: 28rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.detail-avatar {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.detail-username {
+  font-size: 26rpx;
+  color: #666666;
+  margin-left: 16rpx;
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  margin-top: 28rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.like-btn {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  border-radius: 40rpx;
+  background-color: #f6f6f6;
+  transition: all 0.2s;
+}
+
+.like-btn.liked {
+  background-color: #fce4ec;
+}
+
+.like-btn:active {
+  transform: scale(0.95);
+}
+
+.like-count {
+  font-size: 26rpx;
+  color: #666666;
+  margin-left: 10rpx;
+}
+
+.like-btn.liked .like-count {
+  color: #e53935;
+}
+
+.action-icon {
+  width: 40rpx;
+  height: 40rpx;
 }

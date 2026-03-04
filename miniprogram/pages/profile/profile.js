@@ -63,9 +63,17 @@ Page({
   
   checkLoginStatus() {
     const userInfo = wx.getStorageSync('userInfo');
-    if (userInfo && (userInfo._openid || userInfo.wechatId)) {
+    if (userInfo && (userInfo._openid || userInfo.wechatId || userInfo._id)) {
       this.setData({ isLogin: true, userInfo });
-      this.fetchUserGallery(userInfo._openid || userInfo.wechatId);
+      if (userInfo._openid) {
+        this.fetchUserGallery(userInfo._openid, userInfo);
+      } else {
+        this.ensureUserOpenid(userInfo).then((nextUserInfo) => {
+          const resolvedUser = nextUserInfo || userInfo;
+          const resolvedId = resolvedUser._openid || resolvedUser._id || resolvedUser.wechatId || '';
+          this.fetchUserGallery(resolvedId, resolvedUser);
+        });
+      }
       return;
     }
     this.setData({
@@ -122,17 +130,83 @@ Page({
     return userInfo._openid || userInfo._id || userInfo.wechatId || '';
   },
 
-  syncPublishedWorksAvatar(ownerId, avatar) {
+  async ensureUserOpenid(userInfo) {
+    if (!userInfo || userInfo._openid) return userInfo;
+    if (!wx.cloud || typeof wx.cloud.callFunction !== 'function') return userInfo;
+    try {
+      const res = await wx.cloud.callFunction({ name: 'login' });
+      const openid = res && res.result ? res.result.openid : '';
+      if (!openid) return userInfo;
+      const nextUserInfo = {
+        ...userInfo,
+        _openid: openid,
+      };
+      wx.setStorageSync('userInfo', nextUserInfo);
+      this.setData({ userInfo: nextUserInfo });
+      return nextUserInfo;
+    } catch (err) {
+      console.error('ensureUserOpenid error:', err);
+      return userInfo;
+    }
+  },
+
+  getUserIdCandidates(userId, userInfo = {}) {
+    const candidates = [
+      userId,
+      userInfo._openid,
+      userInfo._id,
+      userInfo.wechatId,
+    ].filter((item) => typeof item === 'string' && item.trim());
+    return Array.from(new Set(candidates.map((item) => item.trim())));
+  },
+
+  mapGalleryItems(items) {
+    return (items || [])
+      .map((item) => ({
+        imageUrl: item.imageUrl || item.imageSrc || '',
+        prompt: item.prompt || item.desc || '',
+        _id: item._id || item.id || item.imageUrl || item.imageSrc || '',
+      }))
+      .filter((item) => !!item.imageUrl);
+  },
+
+  getLocalGallery(userInfo = {}, userId = '') {
+    const works = wx.getStorageSync('publishedWorks') || [];
+    if (!works.length) return [];
+    const candidateIds = this.getUserIdCandidates(userId, userInfo);
+    if (!candidateIds.length) return [];
+    const toTimestamp = (value) => {
+      if (typeof value === 'number') return value;
+      const ts = new Date(value).getTime();
+      return Number.isFinite(ts) ? ts : 0;
+    };
+    const filtered = works
+      .filter((item) => candidateIds.includes(item.ownerId))
+      .sort((a, b) => toTimestamp(b.createdAt) - toTimestamp(a.createdAt));
+    return this.mapGalleryItems(filtered);
+  },
+
+  syncPublishedWorksProfile(ownerId, profile) {
     const publishedWorks = wx.getStorageSync('publishedWorks') || [];
     if (!publishedWorks.length) return;
 
     let changed = false;
     const nextWorks = publishedWorks.map((item) => {
-      if (item.ownerId !== ownerId || item.avatar === avatar) {
+      if (item.ownerId !== ownerId) {
+        return item;
+      }
+      const nextItem = { ...item };
+      if (profile.avatar && item.avatar !== profile.avatar) {
+        nextItem.avatar = profile.avatar;
+      }
+      if (profile.nickname && item.username !== profile.nickname) {
+        nextItem.username = profile.nickname;
+      }
+      if (nextItem.avatar === item.avatar && nextItem.username === item.username) {
         return item;
       }
       changed = true;
-      return { ...item, avatar };
+      return nextItem;
     });
 
     if (changed) {
@@ -315,7 +389,10 @@ Page({
         showEditModal: false,
         hasEditAvatarChanged: false,
       });
-      this.syncPublishedWorksAvatar(userId, avatar);
+      this.syncPublishedWorksProfile(userId, {
+        avatar,
+        nickname,
+      });
 
       const db = this.getDatabase();
       let dbSyncFailed = false;
@@ -349,12 +426,12 @@ Page({
       Toast({
         context: this,
         selector: '#t-toast',
-        message: dbSyncFailed ? '头像已更新，云端同步稍后完成' : '头像更新成功',
+        message: dbSyncFailed ? '资料已更新，云端同步稍后完成' : '资料更新成功',
         theme: 'success',
       });
     } catch (err) {
       console.error(err);
-      this.showError('头像更新失败，请稍后重试');
+      this.showError('资料更新失败，请稍后重试');
     } finally {
       this.setEditingProfile(false);
     }
@@ -451,25 +528,64 @@ Page({
     }
   },
   
-  fetchUserGallery(userId) {
-    const publishedWorks = wx.getStorageSync('publishedWorks') || [];
-    const ownWorks = publishedWorks
-      .filter((item) => item.ownerId === userId)
-      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
-      .map((item) => item.imageSrc);
+  fetchUserGallery(userId, userInfo = this.data.userInfo || {}) {
+    const db = this.getDatabase();
+    const candidateIds = this.getUserIdCandidates(userId, userInfo);
 
-    if (ownWorks.length > 0) {
-      this.setData({ gallery: ownWorks });
+    if (!db) {
+      this.setData({ gallery: this.getLocalGallery(userInfo, userId) });
       return;
     }
 
-    const mockGallery = [
-      'https://images.unsplash.com/photo-1620641788421-7a1c342ea42e',
-      'https://images.unsplash.com/photo-1574169208507-84376144848b',
-      'https://images.unsplash.com/photo-1543852786-1cf6624b9987',
-      'https://images.unsplash.com/photo-1518791841217-8f162f1e1131'
-    ];
-    this.setData({ gallery: mockGallery });
+    const queryList = [];
+    const pushQuery = (condition) => {
+      const key = JSON.stringify(condition);
+      if (!queryList.find((item) => item.key === key)) {
+        queryList.push({ key, condition });
+      }
+    };
+
+    candidateIds.forEach((id) => {
+      pushQuery({ ownerOpenid: id });
+      pushQuery({ _openid: id });
+      pushQuery({ ownerUserId: id });
+      pushQuery({ ownerWechatId: id });
+    });
+    if (userInfo.nickname && userInfo.avatar) {
+      pushQuery({ nickname: userInfo.nickname, avatar: userInfo.avatar });
+    } else if (userInfo.nickname) {
+      pushQuery({ nickname: userInfo.nickname });
+    }
+
+    const tasks = queryList.map((query) =>
+      db.collection('images')
+        .where(query.condition)
+        .orderBy('createdAt', 'desc')
+        .limit(20)
+        .get()
+        .catch((err) => {
+          console.error('fetchUserGallery error:', err);
+          return { data: [] };
+        })
+    );
+
+    Promise.all(tasks).then((responses) => {
+      const merged = [];
+      const seen = new Set();
+      responses.forEach((res) => {
+        this.mapGalleryItems(res.data || []).forEach((item) => {
+          const key = item._id || item.imageUrl;
+          if (!key || seen.has(key)) return;
+          seen.add(key);
+          merged.push(item);
+        });
+      });
+      if (merged.length > 0) {
+        this.setData({ gallery: merged.slice(0, 20) });
+      } else {
+        this.setData({ gallery: this.getLocalGallery(userInfo, userId) });
+      }
+    });
   },
 
   showError(msg) {

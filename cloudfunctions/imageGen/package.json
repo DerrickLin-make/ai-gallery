@@ -1,0 +1,13 @@
+{
+  "name": "image-gen",
+  "version": "1.0.0",
+  "description": "DashScope text-to-image cloud function",
+  "main": "index.js",
+  "scripts": {},
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "axios": "^0.27.2"
+  }
+}
